@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Te invitan a un calendario de permisos</title>
+<meta name="robots" content="noindex">
+<!-- Página del enlace de invitación. El código viaja en el fragmento (#K7F3-9Q2M):
+     el fragmento NUNCA llega al servidor, así que ni GitHub ve los códigos.
+     Autónoma a propósito: sin peticiones, sin analítica, sin cookies. -->
+<style>
+  :root{--papel:#F4F9FE;--tinta:#12314F;--tinta2:#4F6B87;--linea:#CBDCEC;--azul:#3376CC;--c2:#0B6A6D}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--papel);color:var(--tinta);min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:28px 18px}
+  main{max-width:430px;width:100%}
+  .tarjeta{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:26px 22px;
+    box-shadow:0 14px 34px -24px rgba(18,49,79,.5)}
+  h1{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+  p{color:var(--tinta2);font-size:14.5px;margin-bottom:14px}
+  .cod{display:block;text-align:center;font-size:30px;font-weight:800;letter-spacing:.1em;
+    background:var(--papel);border:1.5px dashed var(--linea);border-radius:12px;padding:14px 8px;margin:16px 0 6px}
+  .boton{display:block;width:100%;text-align:center;padding:13px 16px;border-radius:12px;border:none;
+    cursor:pointer;font:800 15px/1 inherit;text-decoration:none;margin-top:10px}
+  .b1{background:var(--azul);color:#fff}
+  .b2{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
+  ol{margin:8px 0 0 20px;color:var(--tinta2);font-size:14px}
+  ol li{margin-bottom:7px}
+  .paso-app{display:none}
+  footer{margin-top:16px;font-size:11.5px;color:var(--tinta2);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="tarjeta">
+    <h1>Te invitan a compartir un calendario del permiso de nacimiento</h1>
+    <p>Con la app <b>Permisos</b> los dos progenitores veis y organizáis el mismo reparto,
+    cada uno desde su móvil.</p>
+
+    <span class="cod" id="codigo">— sin código —</span>
+    <p id="avisoCod" style="font-size:12px;text-align:center">Este es tu código de invitación. Vale 7 días.</p>
+
+    <button type="button" class="boton b2" id="btCopiar" hidden>Copiar el código</button>
+    <a class="boton b1 paso-app" id="btAbrir" href="#">Ya tengo la app: abrirla</a>
+
+    <p style="margin-top:18px"><b style="color:var(--tinta)">Si aún no tienes la app:</b></p>
+    <ol>
+      <li>Instálala en tu móvil.
+        <!-- Cuando esté publicada, sustituir por los badges de Google Play / App Store. -->
+      </li>
+      <li>Crea tu cuenta (con tu email o con Google).</li>
+      <li>Abre <b>Ajustes → Compartir con tu pareja → Tengo un código</b> y pega el código de arriba.</li>
+    </ol>
+  </div>
+  <footer>Esta página no envía nada a ningún sitio: el código solo está en tu pantalla.</footer>
+</main>
+<script>
+"use strict";
+(function(){
+  var ESQUEMA='com.ignacioselgas.permisos';
+  var m=String(location.hash||'').replace(/^#/,'').match(/^(?:invita=)?([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})$/);
+  if(!m) return;
+  var cod=m[1].toUpperCase();
+  if(cod.indexOf('-')<0) cod=cod.slice(0,4)+'-'+cod.slice(4);
+  document.getElementById('codigo').textContent=cod;
+  var bc=document.getElementById('btCopiar');
+  bc.hidden=false;
+  bc.addEventListener('click',function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(cod).then(function(){ bc.textContent='Copiado ✓'; });
+  });
+  // con la app instalada, este enlace la abre con el código ya puesto
+  var ba=document.getElementById('btAbrir');
+  ba.href=ESQUEMA+'://invita?c='+cod;
+  ba.style.display='block';
+})();
+</script>
+</body>
+</html>
